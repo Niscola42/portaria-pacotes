@@ -16,9 +16,11 @@ module.exports = [
     },
     rules: {
       eqeqeq: "error",
+      "no-console": "warn",
       "no-constant-condition": "error",
       "no-duplicate-imports": "error",
       "no-unreachable": "error",
+      "prefer-const": "error",
     },
   },
   {
