@@ -1,5 +1,4 @@
-import type { PackageItem } from "./types";
-import type { Resident } from "./types";
+import type { PackageItem, Resident } from "./types";
 
 export type ReminderDecision = {
   action: "send" | "wait" | "blocked";
@@ -25,10 +24,9 @@ export function evaluatePackageReminder(
     };
   }
 
-  let phone = resident.phone.replace(/\D/g, "");
-  console.log("Avaliando lembrete para:", phone);
+  const phone = resident.phone.replace(/\D/g, "");
 
-  if (phone.length == 0 || phone.length !== 13) {
+  if (phone.length !== 13) {
     return {
       action: "blocked",
       priority: "attention",
@@ -47,7 +45,6 @@ export function evaluatePackageReminder(
   const lastNotificationAt = new Date(item.lastNotificationAt).getTime();
   const receivedAt = new Date(item.receivedAt).getTime();
   const elapsedHours = (now.getTime() - lastNotificationAt) / HOUR_IN_MS;
-  const elapsedMinutes = (now.getTime() - lastNotificationAt) / (60 * 1000);
   const waitingDays = Math.floor((now.getTime() - receivedAt) / DAY_IN_MS);
 
   if (elapsedHours < 24) {
