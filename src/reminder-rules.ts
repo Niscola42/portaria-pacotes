@@ -34,7 +34,7 @@ export function evaluatePackageReminder(
     };
   }
 
-  if (item.notificationCount > MAX_NOTIFICATIONS) {
+  if (item.notificationCount >= MAX_NOTIFICATIONS) {
     return {
       action: "blocked",
       priority: "attention",
