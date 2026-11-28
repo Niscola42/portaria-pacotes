@@ -5,6 +5,8 @@ web-build/
 *.log
 test-results.xml
 coverage/
+.stryker-tmp/
+reports/mutation/
 .DS_Store
 work/
 

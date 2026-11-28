@@ -34,3 +34,13 @@ npm run test:coverage
 ```
 
 A pipeline do GitLab executa a verificação do TypeScript, os testes Cucumber, a análise estática com ESLint e a medição de cobertura com c8. Se qualquer etapa falhar, a pipeline é marcada em vermelho.
+
+## Teste de mutação
+
+Com Node.js 24, instale as dependências com `npm ci` e execute:
+
+```bash
+npm run test:mutation
+```
+
+O StrykerJS altera temporariamente apenas `src/reminder-rules.ts` e roda a suíte Cucumber para cada mutação. Se a suíte passar sem a alteração e falhar com ela, a mutação foi detectada. Abra `reports/mutation/mutation.html` para ver o resultado. O piloto roda localmente, sem pontuação mínima e sem alterar a pipeline.

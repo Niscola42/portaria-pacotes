@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint app src tests",
     "test": "cucumber-js --config cucumber.mjs",
+    "test:mutation": "stryker run",
     "test:coverage": "c8 --reporter=text --reporter=html --reporter=cobertura --reports-dir=coverage --include=src/package-rules.ts cucumber-js --config cucumber.mjs",
     "test:ci": "cucumber-js --config cucumber.mjs --format progress --format junit:test-results.xml"
   },
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
+    "@stryker-mutator/core": "10.1.1",
     "@types/react": "~19.1.10",
     "@typescript-eslint/eslint-plugin": "^8.72.2",
     "@typescript-eslint/parser": "^8.72.2",
