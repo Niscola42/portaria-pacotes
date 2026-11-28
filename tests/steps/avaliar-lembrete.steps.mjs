@@ -29,7 +29,7 @@ Given("uma encomenda com situação {string}", function (situacao) {
   };
 });
 
-Given("que a encomenda possui {int} notificação", function (quantidade) {
+Given("que a encomenda possui {int} notificação/notificações", function (quantidade) {
   encomenda.notificationCount = quantidade;
 });
 

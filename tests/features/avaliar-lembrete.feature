@@ -40,3 +40,12 @@ Funcionalidade: Avaliação de lembrete de encomenda
     E que a última notificação ocorreu em "2026-11-11T14:00:00.000Z"
     Quando o sistema avaliar o lembrete em "2026-11-12T14:00:00.000Z"
     Então a ação do lembrete deve ser "send"
+
+  Cenário: Bloquear lembrete ao atingir três notificações
+    Dado uma encomenda com situação "pending"
+    E que a encomenda possui 3 notificações
+    E que o telefone do morador é "5571999991001"
+    E que a encomenda foi recebida em "2026-11-10T14:00:00.000Z"
+    E que a última notificação ocorreu em "2026-11-11T14:00:00.000Z"
+    Quando o sistema avaliar o lembrete em "2026-11-12T14:00:00.000Z"
+    Então a ação do lembrete deve ser "blocked"
