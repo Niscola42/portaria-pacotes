@@ -52,3 +52,7 @@ When("o sistema avaliar o lembrete em {string}", function (data) {
 Then("a ação do lembrete deve ser {string}", function (acaoEsperada) {
   assert.equal(resultado.action, acaoEsperada);
 });
+
+Then("a prioridade do lembrete deve ser {string}", function (prioridadeEsperada) {
+  assert.equal(resultado.priority, prioridadeEsperada);
+});

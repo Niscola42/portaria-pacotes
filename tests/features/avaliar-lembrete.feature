@@ -49,3 +49,20 @@ Funcionalidade: Avaliação de lembrete de encomenda
     E que a última notificação ocorreu em "2026-11-11T14:00:00.000Z"
     Quando o sistema avaliar o lembrete em "2026-11-12T14:00:00.000Z"
     Então a ação do lembrete deve ser "blocked"
+
+  Esquema do Cenário: Classificar prioridade no limite de três dias
+    Dado uma encomenda com situação "pending"
+    E que a encomenda possui 1 notificação
+    E que o telefone do morador é "5571999991001"
+    E que a encomenda foi recebida em "<recebimento>"
+    E que a última notificação ocorreu em "<ultima_notificacao>"
+    Quando o sistema avaliar o lembrete em "2026-11-12T14:00:00.000Z"
+    Então a ação do lembrete deve ser "<acao>"
+    E a prioridade do lembrete deve ser "<prioridade>"
+
+    Exemplos:
+      | recebimento              | ultima_notificacao       | acao | prioridade |
+      | 2026-11-09T15:00:00.000Z | 2026-11-11T14:00:00.000Z | send | attention  |
+      | 2026-11-09T14:00:00.000Z | 2026-11-11T14:00:00.000Z | send | urgent     |
+      | 2026-11-09T15:00:00.000Z | 2026-11-11T15:00:00.000Z | wait | normal     |
+      | 2026-11-09T14:00:00.000Z | 2026-11-11T15:00:00.000Z | wait | urgent     |
