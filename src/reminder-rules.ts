@@ -44,6 +44,15 @@ export function evaluatePackageReminder(
 
   const lastNotificationAt = new Date(item.lastNotificationAt).getTime();
   const receivedAt = new Date(item.receivedAt).getTime();
+
+  if (Number.isNaN(lastNotificationAt) || Number.isNaN(receivedAt)) {
+    return {
+      action: "blocked",
+      priority: "attention",
+      reason: "A encomenda tem uma data inválida",
+    };
+  }
+
   const elapsedHours = (now.getTime() - lastNotificationAt) / HOUR_IN_MS;
   const waitingDays = Math.floor((now.getTime() - receivedAt) / DAY_IN_MS);
 
