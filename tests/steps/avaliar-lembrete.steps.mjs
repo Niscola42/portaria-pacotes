@@ -56,3 +56,7 @@ Then("a ação do lembrete deve ser {string}", function (acaoEsperada) {
 Then("a prioridade do lembrete deve ser {string}", function (prioridadeEsperada) {
   assert.equal(resultado.priority, prioridadeEsperada);
 });
+
+Then("o motivo deve indicar {string}", function (motivoEsperado) {
+  assert.equal(resultado.reason, motivoEsperado);
+});

@@ -66,3 +66,17 @@ Funcionalidade: Avaliação de lembrete de encomenda
       | 2026-11-09T14:00:00.000Z | 2026-11-11T14:00:00.000Z | send | urgent     |
       | 2026-11-09T15:00:00.000Z | 2026-11-11T15:00:00.000Z | wait | normal     |
       | 2026-11-09T14:00:00.000Z | 2026-11-11T15:00:00.000Z | wait | urgent     |
+
+  Esquema do Cenário: Bloquear lembrete quando uma data registrada é inválida
+    Dado uma encomenda com situação "pending"
+    E que a encomenda foi recebida em "<recebimento>"
+    E que a última notificação ocorreu em "<ultima_notificacao>"
+    Quando o sistema avaliar o lembrete em "2026-11-12T14:00:00.000Z"
+    Então a ação do lembrete deve ser "blocked"
+    E a prioridade do lembrete deve ser "attention"
+    E o motivo deve indicar "A encomenda tem uma data inválida"
+
+    Exemplos:
+      | recebimento              | ultima_notificacao       |
+      | 2026-11-09T14:00:00.000Z | data inválida            |
+      | data inválida            | 2026-11-11T14:00:00.000Z |
