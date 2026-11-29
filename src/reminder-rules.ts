@@ -50,15 +50,15 @@ export function evaluatePackageReminder(
   if (elapsedHours < 24) {
     return {
       action: "wait",
-      priority: waitingDays > 3 ? "urgent" : "normal",
+      priority: waitingDays >= 3 ? "urgent" : "normal",
       reason: "A última notificação foi enviada há menos de 24 horas",
     };
   }
 
   return {
     action: "send",
-    priority: waitingDays > 3 ? "urgent" : "attention",
-    reason: waitingDays > 3
+    priority: waitingDays >= 3 ? "urgent" : "attention",
+    reason: waitingDays >= 3
       ? "A encomenda aguarda retirada há pelo menos 3 dias"
       : "Um novo lembrete pode ser enviado",
     formattedPhone: formatWhatsAppPhone(phone),
